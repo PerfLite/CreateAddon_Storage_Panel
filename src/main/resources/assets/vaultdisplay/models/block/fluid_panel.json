@@ -1,10 +1,10 @@
 {
   "credit": "Vault Display mod",
   "textures": {
-    "front":    "vaultdisplay:block/storage_panel_front",
-    "side":     "vaultdisplay:block/storage_panel_side",
-    "back":     "vaultdisplay:block/storage_panel_back",
-    "particle": "vaultdisplay:block/storage_panel_side"
+    "front":    "vaultdisplay:block/fluid_panel_front",
+    "side":     "vaultdisplay:block/fluid_panel_side",
+    "back":     "vaultdisplay:block/fluid_panel_back",
+    "particle": "vaultdisplay:block/fluid_panel_side"
   },
   "elements": [
     {

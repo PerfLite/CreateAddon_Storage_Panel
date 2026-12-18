@@ -1,27 +1,20 @@
-# hidden files
+# Gradle & IDE
 .gradle/
-.idea/
-.vscode/
-.gitignore/
-.kiro/
-..gitignore.kate-swp/
-..gitignore.kate-swp
-
-# directory
 build/
-gradle/
-runs/
-run/
-libraries/
-logs/
-versions/
-
-# Files
+out/
+.idea/
 *.iml
-*.ipr
-*.iws
-*.log
-gradlew
-gradlew.bat
+.vscode/
+.kiro/
+
+# Minecraft runtime & dependencies
+run/
+runs/
+logs/
+libraries/
+versions/
+Create-mc1.21.1-dev/
+
+# OS
 .DS_Store
 Thumbs.db

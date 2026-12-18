@@ -4,12 +4,15 @@ import com.vaultdisplay.registry.ModBlockEntities;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.Connection;
 import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.game.ClientGamePacketListener;
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.tags.TagKey;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.capabilities.Capabilities;
@@ -19,10 +22,9 @@ import org.jetbrains.annotations.Nullable;
 public class StoragePanelBlockEntity extends BlockEntity {
 
 
-    private static final ResourceLocation ITEM_VAULT_ID =
-            ResourceLocation.fromNamespaceAndPath("create", "item_vault");
-    private static final ResourceLocation ITEM_SILO_ID =
-            ResourceLocation.fromNamespaceAndPath("create_connected", "item_silo");
+    private static final TagKey<Block> SUPPORTED_STORAGES =
+            TagKey.create(Registries.BLOCK,
+                    ResourceLocation.fromNamespaceAndPath("vaultdisplay", "supported_storages"));
 
     private int currentItems = 0;
     private int maxItems     = 0;
@@ -69,21 +71,19 @@ public class StoragePanelBlockEntity extends BlockEntity {
         };
 
         BlockPos checkPos = worldPosition.relative(backDir);
-        ResourceLocation blockId = level.getBlockState(checkPos)
-                .getBlock()
-                .builtInRegistryHolder()
-                .key()
-                .location();
+        BlockState targetState = level.getBlockState(checkPos);
 
-        if (ITEM_VAULT_ID.equals(blockId) || ITEM_SILO_ID.equals(blockId)) {
+        if (targetState.is(SUPPORTED_STORAGES)) {
             IItemHandler handler = level.getCapability(
                     Capabilities.ItemHandler.BLOCK, checkPos, facing);
             if (handler != null) {
                 int slots = handler.getSlots();
                 for (int slot = 0; slot < slots; slot++) {
-                    found += handler.getStackInSlot(slot).getCount();
+                    var stack = handler.getStackInSlot(slot);
+                    found += stack.getCount();
+                    int slotMax = stack.isEmpty() ? 64 : stack.getMaxStackSize();
+                    max += Math.min(handler.getSlotLimit(slot), slotMax);
                 }
-                max = slots * 64;
                 connected = true;
             }
         }

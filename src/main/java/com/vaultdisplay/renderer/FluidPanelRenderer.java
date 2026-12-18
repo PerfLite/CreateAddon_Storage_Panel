@@ -9,9 +9,12 @@ import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.core.Direction;
+import net.minecraft.network.chat.Component;
 import net.minecraft.world.level.block.state.properties.AttachFace;
 import net.minecraft.world.level.block.state.BlockState;
 import org.joml.Matrix4f;
+
+import java.util.Locale;
 
 public class FluidPanelRenderer implements BlockEntityRenderer<FluidPanelBlockEntity> {
 
@@ -85,21 +88,23 @@ public class FluidPanelRenderer implements BlockEntityRenderer<FluidPanelBlockEn
         Matrix4f matrix = poseStack.last().pose();
 
         if (!be.isVaultFound()) {
-            renderCenteredText(matrix, bufferSource, "No Tank", 0, -4, 0xFFAAAAAA, packedLight);
+            renderCenteredTextFit(poseStack, bufferSource,
+                    Component.translatable("display.vaultdisplay.no_tank").getString(),
+                    0, -4, 46f, 0xFFAAAAAA, packedLight);
         } else {
             float pct = be.getFillPercent();
 
             // Название жидкости сверху (только если есть жидкость)
             String name = be.getFluidName();
             if (!name.isEmpty()) {
-                renderCenteredText(matrix, bufferSource, name, 0, -24, 0xFF88CCFF, packedLight);
+                renderCenteredTextFit(poseStack, bufferSource, name, 0, -24, 46f, 0xFF88CCFF, packedLight);
             }
 
             // Текущее количество (мБ)
             renderCenteredText(matrix, bufferSource, formatMb(be.getCurrentFluid()) + " mB", 0, -13, 0xFFFFFFFF, packedLight);
 
             // Процент
-            String pctText = String.format("%.1f%%", pct * 100f);
+            String pctText = String.format(Locale.ROOT, "%.1f%%", pct * 100f);
             renderCenteredText(matrix, bufferSource, pctText, 0, -3, getPercentColor(pct), packedLight);
 
             // Прогресс-бар
@@ -120,9 +125,22 @@ public class FluidPanelRenderer implements BlockEntityRenderer<FluidPanelBlockEn
                 matrix, buffer, Font.DisplayMode.NORMAL, 0, light);
     }
 
+    private void renderCenteredTextFit(PoseStack poseStack, MultiBufferSource buffer,
+                                        String text, float x, float y,
+                                        float maxWidth, int color, int light) {
+        int width = font.width(text);
+        float scale = width > maxWidth ? maxWidth / width : 1f;
+        poseStack.pushPose();
+        poseStack.translate(x, y + font.lineHeight / 2f, 0);
+        poseStack.scale(scale, scale, 1f);
+        font.drawInBatch(text, -width / 2f, -font.lineHeight / 2f, color, false,
+                poseStack.last().pose(), buffer, Font.DisplayMode.NORMAL, 0, light);
+        poseStack.popPose();
+    }
+
     private void renderProgressBar(Matrix4f matrix, MultiBufferSource buffer,
                                     float fill, int light) {
-        int totalChars  = 6;
+        int totalChars  = 5;
         int filledChars = Math.round(fill * totalChars);
 
         StringBuilder filledSb = new StringBuilder();
@@ -137,12 +155,12 @@ public class FluidPanelRenderer implements BlockEntityRenderer<FluidPanelBlockEn
         float startX   = -totalWidth / 2f;
 
         if (!filledStr.isEmpty()) {
-            font.drawInBatch(filledStr, startX, 9f, getBarColor(fill), false,
+            font.drawInBatch(filledStr, startX, 7f, getBarColor(fill), false,
                     matrix, buffer, Font.DisplayMode.NORMAL, 0, light);
         }
         if (!emptyStr.isEmpty()) {
             float emptyX = startX + font.width(filledStr);
-            font.drawInBatch(emptyStr, emptyX, 9f, 0xFF444444, false,
+            font.drawInBatch(emptyStr, emptyX, 7f, 0xFF444444, false,
                     matrix, buffer, Font.DisplayMode.NORMAL, 0, light);
         }
     }
@@ -165,8 +183,8 @@ public class FluidPanelRenderer implements BlockEntityRenderer<FluidPanelBlockEn
 
     /** Форматирует мБ: 1000 → 1000, 10000 → 10.0k, 1000000 → 1.0M */
     private String formatMb(int mb) {
-        if (mb >= 1_000_000) return String.format("%.1fM", mb / 1_000_000f);
-        if (mb >= 10_000)    return String.format("%.1fk", mb / 1_000f);
+        if (mb >= 1_000_000) return String.format(Locale.ROOT, "%.1fM", mb / 1_000_000f);
+        if (mb >= 10_000)    return String.format(Locale.ROOT, "%.1fk", mb / 1_000f);
         return String.valueOf(mb);
     }
 }

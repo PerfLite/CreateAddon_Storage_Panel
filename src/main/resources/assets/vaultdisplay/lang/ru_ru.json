@@ -1,5 +1,7 @@
 {
   "block.vaultdisplay.storage_panel": "Панель хранилища",
   "block.vaultdisplay.fluid_panel": "Панель жидкости",
-  "itemGroup.vaultdisplay.tab": "Info Display"
+  "itemGroup.vaultdisplay.tab": "Info Display",
+  "display.vaultdisplay.no_vault": "Нет хранилища",
+  "display.vaultdisplay.no_tank": "Нет бака"
 }

@@ -1,5 +1,7 @@
 {
   "block.vaultdisplay.storage_panel": "Storage Panel",
   "block.vaultdisplay.fluid_panel": "Fluid Panel",
-  "itemGroup.vaultdisplay.tab": "Info Display"
+  "itemGroup.vaultdisplay.tab": "Info Display",
+  "display.vaultdisplay.no_vault": "No Vault",
+  "display.vaultdisplay.no_tank": "No Tank"
 }

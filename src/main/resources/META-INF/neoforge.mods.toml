@@ -32,7 +32,7 @@ license = "MIT"
 
 [[mods]]
     modId = "vaultdisplay"
-    version = "1.0"
+    version = "1.1.0"
     authors = "PerfLite"
     logoFile = "logo.png"
     displayName = "Info Display"

@@ -9,9 +9,12 @@ import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.core.Direction;
+import net.minecraft.network.chat.Component;
 import net.minecraft.world.level.block.state.properties.AttachFace;
 import net.minecraft.world.level.block.state.BlockState;
 import org.joml.Matrix4f;
+
+import java.util.Locale;
 
 public class StoragePanelRenderer implements BlockEntityRenderer<StoragePanelBlockEntity> {
 
@@ -85,7 +88,9 @@ public class StoragePanelRenderer implements BlockEntityRenderer<StoragePanelBlo
         Matrix4f matrix = poseStack.last().pose();
 
         if (!be.isVaultFound()) {
-            renderCenteredText(matrix, bufferSource, "No Vault", 0, -4, 0xFFAAAAAA, packedLight);
+            renderCenteredTextFit(poseStack, bufferSource,
+                    Component.translatable("display.vaultdisplay.no_vault").getString(),
+                    0, -4, 46f, 0xFFAAAAAA, packedLight);
         } else {
             int current = be.getCurrentItems();
             int max     = be.getMaxItems();
@@ -95,7 +100,7 @@ public class StoragePanelRenderer implements BlockEntityRenderer<StoragePanelBlo
             renderCenteredText(matrix, bufferSource, formatCount(current), 0, -24, 0xFFFFFFFF, packedLight);
 
             // Процент
-            String pctText = String.format("%.1f%%", pct * 100f);
+            String pctText = String.format(Locale.ROOT, "%.1f%%", pct * 100f);
             renderCenteredText(matrix, bufferSource, pctText, 0, -10, getPercentColor(pct), packedLight);
 
             // Прогресс-бар
@@ -113,6 +118,19 @@ public class StoragePanelRenderer implements BlockEntityRenderer<StoragePanelBlo
         int width = font.width(text);
         font.drawInBatch(text, x - width / 2f, y, color, false,
                 matrix, buffer, Font.DisplayMode.NORMAL, 0, light);
+    }
+
+    private void renderCenteredTextFit(PoseStack poseStack, MultiBufferSource buffer,
+                                        String text, float x, float y,
+                                        float maxWidth, int color, int light) {
+        int width = font.width(text);
+        float scale = width > maxWidth ? maxWidth / width : 1f;
+        poseStack.pushPose();
+        poseStack.translate(x, y + font.lineHeight / 2f, 0);
+        poseStack.scale(scale, scale, 1f);
+        font.drawInBatch(text, -width / 2f, -font.lineHeight / 2f, color, false,
+                poseStack.last().pose(), buffer, Font.DisplayMode.NORMAL, 0, light);
+        poseStack.popPose();
     }
 
     private void renderProgressBar(Matrix4f matrix, MultiBufferSource buffer,
@@ -161,8 +179,8 @@ public class StoragePanelRenderer implements BlockEntityRenderer<StoragePanelBlo
     }
 
     private String formatCount(int count) {
-        if (count >= 1_000_000) return String.format("%.1fM", count / 1_000_000f);
-        if (count >= 1_000)     return String.format("%.1fk", count / 1_000f);
+        if (count >= 1_000_000) return String.format(Locale.ROOT, "%.1fM", count / 1_000_000f);
+        if (count >= 10_000)    return String.format(Locale.ROOT, "%.1fk", count / 1_000f);
         return String.valueOf(count);
     }
 }

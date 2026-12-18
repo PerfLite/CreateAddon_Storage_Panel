@@ -1,0 +1,219 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="260" viewBox="0 0 1200 260">
+  <defs>
+    <style>
+      .snow { fill: #ffffff; }
+      .wire { stroke: #3a424a; }
+      .title { fill: #ffffff; }
+      .subtitle { fill: #9ca3af; }
+
+      @media (prefers-color-scheme: light) {
+        .snow { fill: #94a3b8; }
+        .wire { stroke: #9ca3af; }
+        .title { fill: #1f2328; }
+        .subtitle { fill: #57606a; }
+      }
+    </style>
+    <clipPath id="cardClip">
+      <rect width="1200" height="260" rx="16"/>
+    </clipPath>
+    <linearGradient id="brassFrame" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#D4A44C"/>
+      <stop offset="100%" stop-color="#8A5E24"/>
+    </linearGradient>
+    <linearGradient id="copperFrame" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#D47442"/>
+      <stop offset="100%" stop-color="#8C4222"/>
+    </linearGradient>
+    <radialGradient id="glowRed" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ff4d4d" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#ff4d4d" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowGold" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ffd166" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#ffd166" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowGreen" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#06d6a0" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#06d6a0" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowBlue" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#4cc9f0" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#4cc9f0" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <g clip-path="url(#cardClip)">
+    <!-- Subtle falling snow -->
+    <g class="snow">
+      <circle cx="80" cy="-10" r="2.2" opacity="0.5">
+        <animate attributeName="cy" from="-10" to="275" dur="7.5s" repeatCount="indefinite"/>
+        <animate attributeName="cx" values="80;92;80" dur="4s" repeatCount="indefinite"/>
+      </circle>
+      <circle cx="170" cy="-10" r="3.0" opacity="0.65">
+        <animate attributeName="cy" from="-10" to="275" dur="6.2s" begin="-2s" repeatCount="indefinite"/>
+        <animate attributeName="cx" values="170;158;170" dur="3.5s" repeatCount="indefinite"/>
+      </circle>
+      <circle cx="270" cy="-10" r="1.8" opacity="0.4">
+        <animate attributeName="cy" from="-10" to="275" dur="8.4s" begin="-4s" repeatCount="indefinite"/>
+      </circle>
+      <circle cx="380" cy="-10" r="2.6" opacity="0.6">
+        <animate attributeName="cy" from="-10" to="275" dur="6.8s" begin="-1s" repeatCount="indefinite"/>
+        <animate attributeName="cx" values="380;394;380" dur="4.2s" repeatCount="indefinite"/>
+      </circle>
+      <circle cx="510" cy="-10" r="2.0" opacity="0.4">
+        <animate attributeName="cy" from="-10" to="275" dur="9s" begin="-5s" repeatCount="indefinite"/>
+      </circle>
+      <circle cx="640" cy="-10" r="3.2" opacity="0.6">
+        <animate attributeName="cy" from="-10" to="275" dur="5.8s" begin="-3s" repeatCount="indefinite"/>
+        <animate attributeName="cx" values="640;628;640" dur="3.8s" repeatCount="indefinite"/>
+      </circle>
+      <circle cx="770" cy="-10" r="2.1" opacity="0.45">
+        <animate attributeName="cy" from="-10" to="275" dur="7.8s" begin="-6s" repeatCount="indefinite"/>
+      </circle>
+      <circle cx="890" cy="-10" r="2.8" opacity="0.6">
+        <animate attributeName="cy" from="-10" to="275" dur="6.4s" begin="-2.5s" repeatCount="indefinite"/>
+        <animate attributeName="cx" values="890;902;890" dur="4s" repeatCount="indefinite"/>
+      </circle>
+      <circle cx="1010" cy="-10" r="1.9" opacity="0.4">
+        <animate attributeName="cy" from="-10" to="275" dur="8.2s" begin="-1.5s" repeatCount="indefinite"/>
+      </circle>
+      <circle cx="1120" cy="-10" r="3.1" opacity="0.65">
+        <animate attributeName="cy" from="-10" to="275" dur="6.1s" begin="-4.5s" repeatCount="indefinite"/>
+        <animate attributeName="cx" values="1120;1108;1120" dur="3.6s" repeatCount="indefinite"/>
+      </circle>
+    </g>
+
+    <!-- Garland wire along the top -->
+    <path d="M 0 6 Q 105 26 210 8 Q 310 28 410 8 Q 510 28 610 8 Q 710 28 810 8 Q 910 28 1010 8 Q 1105 26 1200 8"
+          fill="none" class="wire" stroke-width="2"/>
+
+    <!-- Twinkling garland bulbs -->
+    <g>
+      <circle cx="65" cy="18" r="14" fill="url(#glowGold)">
+        <animate attributeName="opacity" values="1;0.25;1" dur="2.2s" repeatCount="indefinite"/>
+      </circle>
+      <circle cx="65" cy="18" r="4.5" fill="#ffd166">
+        <animate attributeName="opacity" values="1;0.35;1" dur="2.2s" repeatCount="indefinite"/>
+      </circle>
+      <circle cx="240" cy="16" r="14" fill="url(#glowGreen)">
+        <animate attributeName="opacity" values="0.25;1;0.25" dur="2.2s" begin="0.4s" repeatCount="indefinite"/>
+      </circle>
+      <circle cx="240" cy="16" r="4.5" fill="#06d6a0">
+        <animate attributeName="opacity" values="0.35;1;0.35" dur="2.2s" begin="0.4s" repeatCount="indefinite"/>
+      </circle>
+      <circle cx="430" cy="16" r="14" fill="url(#glowBlue)">
+        <animate attributeName="opacity" values="1;0.25;1" dur="2.2s" begin="0.8s" repeatCount="indefinite"/>
+      </circle>
+      <circle cx="430" cy="16" r="4.5" fill="#4cc9f0">
+        <animate attributeName="opacity" values="1;0.35;1" dur="2.2s" begin="0.8s" repeatCount="indefinite"/>
+      </circle>
+      <circle cx="620" cy="16" r="14" fill="url(#glowRed)">
+        <animate attributeName="opacity" values="0.25;1;0.25" dur="2.2s" begin="1.1s" repeatCount="indefinite"/>
+      </circle>
+      <circle cx="620" cy="16" r="4.5" fill="#ff4d4d">
+        <animate attributeName="opacity" values="0.35;1;0.35" dur="2.2s" begin="1.1s" repeatCount="indefinite"/>
+      </circle>
+      <circle cx="810" cy="16" r="14" fill="url(#glowGold)">
+        <animate attributeName="opacity" values="1;0.25;1" dur="2.2s" begin="0.3s" repeatCount="indefinite"/>
+      </circle>
+      <circle cx="810" cy="16" r="4.5" fill="#ffd166">
+        <animate attributeName="opacity" values="1;0.35;1" dur="2.2s" begin="0.3s" repeatCount="indefinite"/>
+      </circle>
+      <circle cx="990" cy="16" r="14" fill="url(#glowGreen)">
+        <animate attributeName="opacity" values="0.25;1;0.25" dur="2.2s" begin="0.7s" repeatCount="indefinite"/>
+      </circle>
+      <circle cx="990" cy="16" r="4.5" fill="#06d6a0">
+        <animate attributeName="opacity" values="0.35;1;0.35" dur="2.2s" begin="0.7s" repeatCount="indefinite"/>
+      </circle>
+      <circle cx="1145" cy="16" r="14" fill="url(#glowBlue)">
+        <animate attributeName="opacity" values="0.25;1;0.25" dur="2.2s" begin="1.5s" repeatCount="indefinite"/>
+      </circle>
+      <circle cx="1145" cy="16" r="4.5" fill="#4cc9f0">
+        <animate attributeName="opacity" values="0.35;1;0.35" dur="2.2s" begin="1.5s" repeatCount="indefinite"/>
+      </circle>
+    </g>
+
+    <!-- Distant sparks / fireworks -->
+    <g opacity="0.45">
+      <g transform="translate(185, 100)">
+        <circle cx="0" cy="0" r="24" fill="url(#glowGold)" opacity="0">
+          <animate attributeName="opacity" values="0;0.7;0;0" keyTimes="0;0.04;0.16;1" dur="10s" begin="1.5s" repeatCount="indefinite"/>
+          <animate attributeName="r" values="4;28;34;4" keyTimes="0;0.08;0.18;1" dur="10s" begin="1.5s" repeatCount="indefinite"/>
+        </circle>
+        <g opacity="0">
+          <animate attributeName="opacity" values="0;0.9;0.5;0;0" keyTimes="0;0.03;0.14;0.22;1" dur="10s" begin="1.5s" repeatCount="indefinite"/>
+          <animateTransform attributeName="transform" type="scale" values="0.1;1;1.15;0.1" keyTimes="0;0.12;0.22;1" dur="10s" begin="1.5s" repeatCount="indefinite"/>
+          <circle cx="0" cy="-24" r="1.5" fill="#ffd166"/>
+          <circle cx="17" cy="-17" r="1.4" fill="#ffd166"/>
+          <circle cx="24" cy="0" r="1.5" fill="#ffd166"/>
+          <circle cx="17" cy="17" r="1.4" fill="#ffd166"/>
+          <circle cx="0" cy="24" r="1.5" fill="#ffd166"/>
+          <circle cx="-17" cy="17" r="1.4" fill="#ffd166"/>
+          <circle cx="-24" cy="0" r="1.5" fill="#ffd166"/>
+          <circle cx="-17" cy="-17" r="1.4" fill="#ffd166"/>
+        </g>
+      </g>
+      <g transform="translate(1020, 95)">
+        <circle cx="0" cy="0" r="22" fill="url(#glowBlue)" opacity="0">
+          <animate attributeName="opacity" values="0;0.65;0;0" keyTimes="0;0.04;0.15;1" dur="13s" begin="5.5s" repeatCount="indefinite"/>
+          <animate attributeName="r" values="4;25;30;4" keyTimes="0;0.08;0.17;1" dur="13s" begin="5.5s" repeatCount="indefinite"/>
+        </circle>
+        <g opacity="0">
+          <animate attributeName="opacity" values="0;0.85;0.45;0;0" keyTimes="0;0.03;0.13;0.2;1" dur="13s" begin="5.5s" repeatCount="indefinite"/>
+          <animateTransform attributeName="transform" type="scale" values="0.1;1;1.15;0.1" keyTimes="0;0.11;0.2;1" dur="13s" begin="5.5s" repeatCount="indefinite"/>
+          <circle cx="0" cy="-22" r="1.4" fill="#4cc9f0"/>
+          <circle cx="15" cy="-15" r="1.3" fill="#4cc9f0"/>
+          <circle cx="22" cy="0" r="1.4" fill="#4cc9f0"/>
+          <circle cx="15" cy="15" r="1.3" fill="#4cc9f0"/>
+          <circle cx="0" cy="22" r="1.4" fill="#4cc9f0"/>
+          <circle cx="-15" cy="15" r="1.3" fill="#4cc9f0"/>
+          <circle cx="-22" cy="0" r="1.4" fill="#4cc9f0"/>
+          <circle cx="-15" cy="-15" r="1.3" fill="#4cc9f0"/>
+        </g>
+      </g>
+    </g>
+
+    <!-- Brass Storage Panel mini icon -->
+    <g transform="translate(278, 86)">
+      <rect width="84" height="84" rx="10" fill="url(#brassFrame)"/>
+      <circle cx="9" cy="9" r="2.2" fill="#3a2810"/>
+      <circle cx="75" cy="9" r="2.2" fill="#3a2810"/>
+      <circle cx="9" cy="75" r="2.2" fill="#3a2810"/>
+      <circle cx="75" cy="75" r="2.2" fill="#3a2810"/>
+      <rect x="11" y="11" width="62" height="62" rx="4" fill="#232a2d"/>
+      <rect x="20" y="21" width="44" height="6" rx="2" fill="#ffffff" opacity="0.9"/>
+      <rect x="26" y="33" width="32" height="5" rx="2" fill="#55FF55"/>
+      <!-- 5 progress squares -->
+      <rect x="18" y="45" width="8" height="9" rx="1" fill="#55FF55"/>
+      <rect x="28" y="45" width="8" height="9" rx="1" fill="#55FF55"/>
+      <rect x="38" y="45" width="8" height="9" rx="1" fill="#FFFF55"/>
+      <rect x="48" y="45" width="8" height="9" rx="1" fill="#444444"/>
+      <rect x="58" y="45" width="8" height="9" rx="1" fill="#444444"/>
+      <rect x="26" y="61" width="32" height="4" rx="2" fill="#AAAAAA"/>
+    </g>
+
+    <!-- Copper Fluid Panel mini icon (slightly behind right edge) -->
+    <g transform="translate(838, 86)">
+      <rect width="84" height="84" rx="10" fill="url(#copperFrame)"/>
+      <circle cx="9" cy="9" r="2.2" fill="#4a2210"/>
+      <circle cx="75" cy="9" r="2.2" fill="#4a2210"/>
+      <circle cx="9" cy="75" r="2.2" fill="#4a2210"/>
+      <circle cx="75" cy="75" r="2.2" fill="#4a2210"/>
+      <rect x="11" y="11" width="62" height="62" rx="4" fill="#232a2d"/>
+      <rect x="25" y="19" width="34" height="5" rx="2" fill="#88CCFF"/>
+      <rect x="20" y="29" width="44" height="5" rx="2" fill="#ffffff" opacity="0.9"/>
+      <rect x="28" y="38" width="28" height="4" rx="2" fill="#FF5555"/>
+      <!-- 5 progress squares -->
+      <rect x="18" y="47" width="8" height="9" rx="1" fill="#FF5555"/>
+      <rect x="28" y="47" width="8" height="9" rx="1" fill="#FF5555"/>
+      <rect x="38" y="47" width="8" height="9" rx="1" fill="#FF5555"/>
+      <rect x="48" y="47" width="8" height="9" rx="1" fill="#FF5555"/>
+      <rect x="58" y="47" width="8" height="9" rx="1" fill="#FF5555"/>
+      <rect x="24" y="62" width="36" height="4" rx="2" fill="#AAAAAA"/>
+    </g>
+
+    <!-- Title + Subtitle -->
+    <text x="600" y="138" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="68" font-weight="600" class="title">Info Display</text>
+    <text x="600" y="172" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="22" font-weight="400" class="subtitle">Create Addon · Minecraft 1.21.1 · NeoForge</text>
+  </g>
+</svg>
