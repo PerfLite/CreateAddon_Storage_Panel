@@ -18,3 +18,9 @@ Create-mc1.21.1-dev/
 # OS
 .DS_Store
 Thumbs.db
+
+# Local docs & assets
+AGENTS.md
+MODRINTH.md
+Mod.md
+Концепт.png
