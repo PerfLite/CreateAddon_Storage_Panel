@@ -16,9 +16,7 @@
 </p>
 
 <p>
-  <a href="https://modrinth.com/mod/create-addon-info-display"><b>🟢 Modrinth</b></a> ·
-  <a href="https://github.com/PerfLite/CreateAddon_Storage_Panel/releases/latest"><b>⬇️ Download / Скачать</b></a> ·
-  <a href="https://github.com/PerfLite/CreateAddon_Storage_Panel/releases">📦 All releases / Все релизы</a>
+  <a href="https://modrinth.com/mod/create-addon-info-display"><b>🟢 Modrinth</b></a>
 </p>
 
 </div>
@@ -27,10 +25,7 @@
 
 | File / Файл | Description / Описание | Link / Ссылка |
 |---|---|---|
-| `Create-addon-Info-Display-Neoforge-1.21.1-1.1.1.jar` | Info Display mod for Minecraft `1.21.1` (NeoForge) · Мод Info Display для Minecraft `1.21.1` (NeoForge) | [Modrinth](https://modrinth.com/mod/create-addon-info-display) · [GitHub](https://github.com/PerfLite/CreateAddon_Storage_Panel/releases/latest/download/Create-addon-Info-Display-Neoforge-1.21.1-1.1.1.jar) |
-
-> Older versions and changelogs: [Releases](https://github.com/PerfLite/CreateAddon_Storage_Panel/releases) ·
-> Старые версии и список изменений: [Релизы](https://github.com/PerfLite/CreateAddon_Storage_Panel/releases)
+| `Create-addon-Info-Display-Neoforge-1.21.1-1.1.1.jar` | Info Display mod for Minecraft `1.21.1` (NeoForge) · Мод Info Display для Minecraft `1.21.1` (NeoForge) | [Modrinth](https://modrinth.com/mod/create-addon-info-display) |
 
 ---
 
