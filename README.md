@@ -27,7 +27,7 @@
 
 | File / Файл | Description / Описание | Link / Ссылка |
 |---|---|---|
-| `vaultdisplay-1.1.0.jar` | Info Display mod for Minecraft `1.21.1` (NeoForge) · Мод Info Display для Minecraft `1.21.1` (NeoForge) | [Modrinth](https://modrinth.com/mod/create-addon-info-display) · [GitHub](https://github.com/PerfLite/CreateAddon_Storage_Panel/releases/latest/download/vaultdisplay-1.1.0.jar) |
+| `Create-addon-Info-Display-Neoforge-1.21.1-1.1.1.jar` | Info Display mod for Minecraft `1.21.1` (NeoForge) · Мод Info Display для Minecraft `1.21.1` (NeoForge) | [Modrinth](https://modrinth.com/mod/create-addon-info-display) · [GitHub](https://github.com/PerfLite/CreateAddon_Storage_Panel/releases/latest/download/Create-addon-Info-Display-Neoforge-1.21.1-1.1.1.jar) |
 
 > Older versions and changelogs: [Releases](https://github.com/PerfLite/CreateAddon_Storage_Panel/releases) ·
 > Старые версии и список изменений: [Релизы](https://github.com/PerfLite/CreateAddon_Storage_Panel/releases)

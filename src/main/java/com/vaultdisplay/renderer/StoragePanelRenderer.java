@@ -35,7 +35,7 @@ public class StoragePanelRenderer implements BlockEntityRenderer<StoragePanelBlo
 
         poseStack.pushPose();
 
-        final float F = 14f / 16f + 0.002f;
+        final float F = 14f / 16f;
         final float B = 1f - F;
 
         float tx, ty, tz, yRot;
@@ -49,7 +49,7 @@ public class StoragePanelRenderer implements BlockEntityRenderer<StoragePanelBlo
                 poseStack.translate(tx, ty, tz);
                 poseStack.mulPose(Axis.YP.rotationDegrees(yRot));
                 poseStack.mulPose(Axis.XP.rotationDegrees(-90f));
-                poseStack.translate(0, 0, -0.74);
+                poseStack.translate(0, 0, -0.775);
                 float scaleFl = 1f / 64f;
                 poseStack.scale(scaleFl, -scaleFl, scaleFl);
             }
@@ -62,7 +62,7 @@ public class StoragePanelRenderer implements BlockEntityRenderer<StoragePanelBlo
                 poseStack.mulPose(Axis.YP.rotationDegrees(yRot));
                 poseStack.mulPose(Axis.XP.rotationDegrees(-90f));
                 poseStack.mulPose(Axis.YP.rotationDegrees(180f));
-                poseStack.translate(0, 0, -0.74);
+                poseStack.translate(0, 0, -0.775);
                 float scaleCl = 1f / 64f;
                 poseStack.scale(scaleCl, -scaleCl, scaleCl);
             }
@@ -77,7 +77,7 @@ public class StoragePanelRenderer implements BlockEntityRenderer<StoragePanelBlo
                 }
                 poseStack.translate(tx, ty, tz);
                 poseStack.mulPose(Axis.YP.rotationDegrees(yRot));
-                poseStack.translate(0, 0, -0.74);
+                poseStack.translate(0, 0, -0.775);
                 float scaleW = 1f / 64f;
                 poseStack.scale(scaleW, -scaleW, scaleW);
             }
