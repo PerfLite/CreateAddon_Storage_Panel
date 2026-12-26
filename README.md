@@ -13,7 +13,8 @@
 </p>
 
 <p>
-  <a href="https://modrinth.com/mod/create-addon-info-display"><b>🟢 Modrinth</b></a>
+  <a href="https://modrinth.com/mod/create-addon-info-display"><img src="https://img.shields.io/badge/Modrinth-00AF5C?style=for-the-badge&logo=modrinth&logoColor=white" alt="Modrinth"></a>
+  <a href="https://www.curseforge.com/minecraft/mc-mods/create-addon-info-display"><img src="https://img.shields.io/badge/CurseForge-F16436?style=for-the-badge&logo=curseforge&logoColor=white" alt="CurseForge"></a>
 </p>
 
 </div>
@@ -22,7 +23,7 @@
 
 | File / Файл | Description / Описание | Link / Ссылка |
 |---|---|---|
-| `Create-addon-Info-Display-Neoforge-1.21.1-1.1.1.jar` | Info Display mod for Minecraft `1.21.1` (NeoForge) · Мод Info Display для Minecraft `1.21.1` (NeoForge) | [Modrinth](https://modrinth.com/mod/create-addon-info-display) |
+| `Create-addon-Info-Display-Neoforge-1.21.1-1.1.1.jar` | Info Display mod for Minecraft `1.21.1` (NeoForge) · Мод Info Display для Minecraft `1.21.1` (NeoForge) | <a href="https://modrinth.com/mod/create-addon-info-display"><img src="https://img.shields.io/badge/Modrinth-00AF5C?style=flat-square&logo=modrinth&logoColor=white" alt="Modrinth"></a> <a href="https://www.curseforge.com/minecraft/mc-mods/create-addon-info-display"><img src="https://img.shields.io/badge/CurseForge-F16436?style=flat-square&logo=curseforge&logoColor=white" alt="CurseForge"></a> |
 
 ---
 
