@@ -8,11 +8,8 @@
 </p>
 
 <p>
-  <img src="https://img.shields.io/github/v/release/PerfLite/CreateAddon_Storage_Panel?style=flat-square" alt="release">
   <img src="https://img.shields.io/github/license/PerfLite/CreateAddon_Storage_Panel?style=flat-square" alt="license">
   <img src="https://img.shields.io/github/languages/top/PerfLite/CreateAddon_Storage_Panel?style=flat-square" alt="language">
-  <img src="https://img.shields.io/github/stars/PerfLite/CreateAddon_Storage_Panel?style=flat-square" alt="stars">
-  <img src="https://img.shields.io/github/downloads/PerfLite/CreateAddon_Storage_Panel/total?style=flat-square" alt="downloads">
 </p>
 
 <p>
