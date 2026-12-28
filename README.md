@@ -10,8 +10,11 @@
 <p>
   <img src="https://img.shields.io/github/license/PerfLite/CreateAddon_Storage_Panel?style=flat-square" alt="license">
   <img src="https://img.shields.io/github/languages/top/PerfLite/CreateAddon_Storage_Panel?style=flat-square" alt="language">
-  <a href="https://modrinth.com/mod/create-addon-info-display"><img src="https://img.shields.io/modrinth/dt/create-addon-info-display?logo=modrinth&style=flat-square&color=00AF5C" alt="Modrinth downloads"></a>
-  <a href="https://www.curseforge.com/minecraft/mc-mods/create-addon-info-display"><img src="https://cf.way2muchnoise.eu/full_1549708_downloads.svg" alt="CurseForge downloads"></a>
+</p>
+
+<p>
+  <a href="https://modrinth.com/mod/create-addon-info-display"><img src="https://img.shields.io/modrinth/dt/create-addon-info-display?logo=modrinth&style=flat-square&color=00AF5C&label=downloads" alt="Modrinth downloads"></a>
+  <a href="https://www.curseforge.com/minecraft/mc-mods/create-addon-info-display"><img src="https://img.shields.io/curseforge/dt/1549708?logo=curseforge&style=flat-square&color=F16436&label=downloads" alt="CurseForge downloads"></a>
 </p>
 
 <p>
